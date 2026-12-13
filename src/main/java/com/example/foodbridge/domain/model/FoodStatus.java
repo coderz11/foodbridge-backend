@@ -1,19 +1,22 @@
 package com.example.foodbridge.domain.model;
 
+import java.util.Set;
+
 public enum FoodStatus {
-    LISTED("出品中"),
-    RESERVED("予約済"),
-    PICKED_UP("受取完了"),
-    EXPIRED("期限切れ"),
-    CANCELLED("キャンセル");
+    LISTED,
+    RESERVED,
+    PICKED_UP,
+    EXPIRED,
+    CANCELLED;
 
-    private final String description;
-
-    FoodStatus(String description) {
-        this.description = description;
-    }
-
-    public String getDescription() {
-        return description;
+    public boolean canTransitionTo(FoodStatus target) {
+        if (target == null) {
+            return false;
+        }
+        return switch (this) {
+            case LISTED -> Set.of(RESERVED, CANCELLED, EXPIRED).contains(target);
+            case RESERVED -> Set.of(PICKED_UP, CANCELLED, EXPIRED).contains(target);
+            case PICKED_UP, EXPIRED, CANCELLED -> false;
+        };
     }
 }
