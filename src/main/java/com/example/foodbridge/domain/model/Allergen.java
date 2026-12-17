@@ -8,7 +8,8 @@ public enum Allergen {
     PEANUT("落花生"),
     SHRIMP("えび"),
     CRAB("かに"),
-    WALNUT("くるみ");
+    WALNUT("くるみ"),
+    SOY("大豆");
 
     private final String label;
 
