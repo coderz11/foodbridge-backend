@@ -1,5 +1,6 @@
 package com.example.foodbridge.domain.model;
 
+import com.example.foodbridge.domain.exception.InvalidFoodStateTransitionException;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.Collections;
@@ -77,6 +78,29 @@ public class FoodItem {
         this.pickupStartAt = pickupStartAt;
         this.pickupEndAt = pickupEndAt;
         this.createdAt = LocalDateTime.now();
+    }
+
+    public void reserve() {
+        transitionTo(FoodStatus.RESERVED);
+    }
+
+    public void pickUp() {
+        transitionTo(FoodStatus.PICKED_UP);
+    }
+
+    public void cancel() {
+        transitionTo(FoodStatus.CANCELLED);
+    }
+
+    public void expire() {
+        transitionTo(FoodStatus.EXPIRED);
+    }
+
+    private void transitionTo(FoodStatus targetStatus) {
+        if (!this.status.canTransitionTo(targetStatus)) {
+            throw new InvalidFoodStateTransitionException(this.status, targetStatus);
+        }
+        this.status = targetStatus;
     }
 
     public Long getId() { return id; }
